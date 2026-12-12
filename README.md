@@ -62,6 +62,8 @@ arte y textos provisionales, para comprobar que todo el sistema funciona.
 
 ## Guías
 
+- [Acabado de acuarela nocturna en Blender](docs/ARTE_ACUARELA.md)
+
 - [Guía de arte con ChatGPT](docs/GUIA_ARTE.md)
 - [Escribir los diálogos en Ink](docs/ESCRIBIR_EN_INK.md)
 - [Montar un escenario nuevo](docs/MONTAR_UN_LUGAR.md)

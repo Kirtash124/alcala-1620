@@ -1,0 +1,67 @@
+{
+  "fecha": "2026-12-12",
+  "herramienta": "imagegen integrada, sin API",
+  "destino": "arte/acuarela/texturas",
+  "uso": "Texturas proyectadas sobre las mallas reales en Blender. El color y la iluminación final se resuelven en Blender.",
+  "texturas": [
+    {
+      "archivo": "casa_1.png",
+      "referencias": [
+        "arte/piezas/casa_1.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Edit target: the attached isometric Spanish seventeenth-century house sprite for an existing game. Repaint this exact asset as an exquisite genuine traditional watercolor illustration on cold-pressed cotton paper. Retain the EXACT canvas composition, camera, scale, silhouette, footprint, every roof corner, both column positions, doors, windows and all transparent cutouts (the missing right wall is intentional occlusion by a neighboring house). Do NOT fill the missing right areas. Same full image bounds and object placement. Change only painted surface treatment: luminous diluted ochre plaster, burnt sienna roof washes with loosely suggested tile rhythm rather than mechanically rendered tiles, desaturated indigo and violet watery shadows, warm amber reflected light. Very visible translucent overlapping washes, granulating pigment, blooming edges inside the shapes, tiny dry-brush paper skips, selective sepia pencil details. Painterly, loose, hand painted, sophisticated atmospheric detective RPG. Preserve enough detail for architectural legibility but remove hard 3D plastic shine and photographic texture. Highlights reveal ivory paper grain within the object. Transparent background, no drop shadow, no added ground or other objects, no lettering. Existing perspective and silhouettes must be unchanged. This is a production replacement sprite, not a concept scene."
+    },
+    {
+      "archivo": "casa_2.png",
+      "referencias": [
+        "arte/piezas/casa_2.png",
+        "arte/acuarela/texturas/casa_1.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Image 1 is the EDIT TARGET, exact Spanish 1620 isometric game house sprite. Image 2 is ONLY the watercolor style reference, NOT geometry. Repaint image 1 in the exquisite traditional transparent watercolor medium of image 2: cold pressed cotton grain, translucent loose washes, burnt sienna roof with dry brush white skips and suggested tile rhythm, pale ivory and ochre plaster, indigo-violet watercolor shadows, sepia pencil accents, warm amber candles. Clearly painted by hand, visible pigment granulation and blooms, no 3D shine. Preserve EXACT full canvas composition, camera, scale, every silhouette and all intentional transparent cutouts of image 1. The columns, doors, roof corners, balconies, windows and candle flames must stay at the same image positions. Keep both columns and the intentional missing lower-right wall cutout; DO NOT fill missing wall areas. Do not adopt image 2's architecture. Do not crop or add margins, extra objects, lettering or cast shadow. Transparent background. A production sprite with unchanged geometry, new watercolor pigment surfaces."
+    },
+    {
+      "archivo": "casa_3.png",
+      "referencias": [
+        "arte/piezas/casa_3.png",
+        "arte/acuarela/texturas/casa_1.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Image 1 is the EDIT TARGET, exact Spanish 1620 isometric game house sprite. Image 2 is ONLY the watercolor style reference, NOT geometry. Repaint image 1 in the exquisite traditional transparent watercolor medium of image 2: cold pressed cotton grain, translucent loose washes, burnt sienna roof with dry brush white skips and suggested tile rhythm, muted red ochre plaster and glowing small devotional candle niche, indigo-violet watercolor shadows, sepia pencil accents, warm amber candles. Clearly painted by hand, visible pigment granulation and blooms, no 3D shine. Preserve EXACT full canvas composition, camera, scale, every silhouette and all intentional transparent cutouts of image 1. The columns, doors, roof corners, balconies, windows and candle flames must stay at the same image positions. Keep both columns and the intentional missing lower-right wall cutout; DO NOT fill missing wall areas. Do not adopt image 2's architecture. Do not crop or add margins, extra objects, lettering or cast shadow. Transparent background. A production sprite with unchanged geometry, new watercolor pigment surfaces."
+    },
+    {
+      "archivo": "casa_4.png",
+      "referencias": [
+        "arte/piezas/casa_4.png",
+        "arte/acuarela/texturas/casa_1.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Image 1 is the EDIT TARGET, exact Spanish 1620 isometric game house sprite. Image 2 is ONLY the watercolor style reference, NOT geometry. Repaint image 1 in the exquisite traditional transparent watercolor medium of image 2: cold pressed cotton grain, translucent loose washes, burnt sienna roof with dry brush white skips and suggested tile rhythm, pale ivory and ochre plaster, indigo-violet watercolor shadows, sepia pencil accents, warm amber candles. Clearly painted by hand, visible pigment granulation and blooms, no 3D shine. Preserve EXACT full canvas composition, camera, scale, every silhouette and all intentional transparent cutouts of image 1. The columns, doors, roof corners, balconies, windows and candle flames must stay at the same image positions. Keep all THREE columns, the side wall and candle-lit shop. Do not adopt image 2's architecture. Do not crop or add margins, extra objects, lettering or cast shadow. Transparent background. A production sprite with unchanged geometry, new watercolor pigment surfaces."
+    },
+    {
+      "archivo": "suelo.png",
+      "referencias": [
+        "arte/fondos/calle_mayor_suelo.png"
+      ],
+      "transparente": false,
+      "prompt": "Use case: style-transfer. Production replacement game asset. Edit the supplied game ground plane, keeping the exact full landscape image bounds, isometric camera, road layout, all puddles and gutter positions. Repaint the cobbled Spanish street as exquisite traditional watercolor on cold pressed ivory cotton paper: broad pale cool slate-blue and lavender wet washes, earth umber mud, loosely suggested rounded old cobblestones in dusty mauve and warm stone, irregular granulation, bleeding pigment pools around puddles, dry brush with paper showing through. Simplify tiny pebbles into painted massing while retaining a few crisp stone accents. Water reflects soft indigo evening light with delicate amber flecks. Transform the black empty space at upper right into unpainted ivory paper softly stained by gray blue watercolor; no actual objects in this void (houses will cover it). Street extends fully to left and bottom image edges. No architecture, people, letters, cart, trees or objects. This is a 3200 by 1800 game ground texture, not an illustration with a horizon. Maintain orthographic top-down isometric projection and composition."
+    },
+    {
+      "archivo": "carro.png",
+      "referencias": [
+        "arte/piezas/carro.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Production replacement game asset. Repaint this exact antique Spanish wooden cart sprite as sophisticated true watercolor on cotton paper. Same full canvas, camera, scale, silhouette, wheels, spokes, shafts, rails, sack and chest positions. Transparent background. Loose translucent umber and golden ochre wood washes, gray lavender shadows, drybrush paper skips, fine sepia pencil accents, visibly handmade granulating pigments, no 3D shine. Do not shift, crop or add any object or ground shadow."
+    },
+    {
+      "archivo": "barriles.png",
+      "referencias": [
+        "arte/piezas/barriles.png"
+      ],
+      "transparente": true,
+      "prompt": "Use case: style-transfer. Production replacement game asset. Repaint this exact pair of wooden barrels as sophisticated traditional watercolor on cotton paper. Preserve the exact full canvas, camera, composition, silhouette, scale and positions of both barrels. Translucent golden ochre and sienna wood, indigo gray hoops and shadows, dry brush white paper skips, pigments pooling on stave edges, delicate sepia pencil, visibly hand-painted loose washes. Transparent background, no added ground shadow, no extra objects, no text."
+    }
+  ]
+}

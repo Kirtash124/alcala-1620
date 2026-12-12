@@ -6,24 +6,39 @@ namespace Alcala.Ui;
 /// <summary>Colores y recursos de la interfaz, en un solo sitio.</summary>
 public static class Estilo
 {
-    public static readonly Color Papel = new(0.86f, 0.82f, 0.74f);
-    public static readonly Color PapelApagado = new(0.62f, 0.58f, 0.52f);
-    public static readonly Color Oro = new(0.85f, 0.70f, 0.42f);
-    public static readonly Color Sangre = new(0.78f, 0.32f, 0.28f);
-    public static readonly Color Exito = new(0.55f, 0.75f, 0.45f);
-    public static readonly Color Fondo = new(0.055f, 0.05f, 0.05f, 0.94f);
+    public static readonly Color Papel = new(0.85f, 0.83f, 0.75f);
+    public static readonly Color Tinta = new(0.16f, 0.20f, 0.21f);
+    public static readonly Color PapelApagado = new(0.34f, 0.36f, 0.34f);
+    public static readonly Color Oro = new(0.45f, 0.28f, 0.16f);
+    public static readonly Color Sangre = new(0.54f, 0.20f, 0.17f);
+    public static readonly Color Exito = new(0.22f, 0.36f, 0.28f);
+    public static readonly Color Fondo = new(0.83f, 0.81f, 0.72f, 1f);
 
     public static Color ColorFacultad(Facultad f) => f switch
     {
-        Facultad.Entendimiento => new Color(0.56f, 0.70f, 0.85f),
-        Facultad.Memoria => new Color(0.79f, 0.66f, 0.42f),
-        _ => new Color(0.71f, 0.56f, 0.85f),
+        Facultad.Entendimiento => new Color(0.19f, 0.34f, 0.41f),
+        Facultad.Memoria => new Color(0.45f, 0.30f, 0.13f),
+        _ => new Color(0.38f, 0.25f, 0.39f),
     };
 
     public static string Hex(Color c) => c.ToHtml(false);
 
     public static Font Fuente(string peso = "400-normal") =>
         GD.Load<Font>($"res://fuentes/eb-garamond-latin-{peso}.woff2");
+
+    /// <summary>Papel fijo bajo el texto: el grano nunca afecta a la legibilidad.</summary>
+    public static void PonerPapel(PanelContainer panel)
+    {
+        var fondo = new ColorRect
+        {
+            Name = "Papel",
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            ShowBehindParent = true,
+            Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://arte/acuarela/papel.gdshader") },
+        };
+        panel.AddChild(fondo);
+        fondo.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+    }
 
     public static StyleBoxFlat Caja(Color fondo, Color? borde = null, int bordeIzq = 0)
     {

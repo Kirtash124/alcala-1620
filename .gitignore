@@ -23,3 +23,8 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# Dependencias locales de Blender y escenas regenerables
+.blender-deps/
+arte/blender/*.blend1
+arte/blender/*.blend
