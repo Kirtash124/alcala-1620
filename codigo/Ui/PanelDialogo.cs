@@ -35,7 +35,8 @@ public partial class PanelDialogo : PanelContainer
         AnchorTop = 0f;
         AnchorBottom = 1f;
         OffsetLeft = OffsetRight = OffsetTop = OffsetBottom = 0;
-        AddThemeStyleboxOverride("panel", Estilo.Caja(Estilo.Fondo, Estilo.Oro * new Color(1, 1, 1, 0.35f), 2));
+        AddThemeStyleboxOverride("panel", Estilo.Caja(Colors.Transparent));
+        Estilo.PonerPapel(this);
         MouseFilter = MouseFilterEnum.Stop;
 
         var margen = new MarginContainer();
@@ -49,9 +50,13 @@ public partial class PanelDialogo : PanelContainer
         columna.AddThemeConstantOverride("separation", 18);
         margen.AddChild(columna);
 
+        var epigrafe = new Label { Text = "ALCALÁ, 1620  /  CUADERNO DE PESQUISA" };
+        epigrafe.AddThemeFontSizeOverride("font_size", 16);
+        epigrafe.AddThemeColorOverride("font_color", Estilo.PapelApagado);
+        columna.AddChild(epigrafe);
         titulo = new Label { Text = "", Uppercase = true };
         titulo.AddThemeFontOverride("font", Estilo.Fuente("600-normal"));
-        titulo.AddThemeFontSizeOverride("font_size", 22);
+        titulo.AddThemeFontSizeOverride("font_size", 30);
         titulo.AddThemeColorOverride("font_color", Estilo.Oro);
         columna.AddChild(titulo);
 
@@ -149,7 +154,7 @@ public partial class PanelDialogo : PanelContainer
 
     private string Formatear(Entrada entrada)
     {
-        string papel = Estilo.Hex(Estilo.Papel);
+        string papel = Estilo.Hex(Estilo.Tinta);
         switch (entrada)
         {
             case EntradaLinea { Linea: var l } when l.EsNarracion:
@@ -217,7 +222,7 @@ public partial class PanelDialogo : PanelContainer
         etiqueta.SetAnchorsPreset(LayoutPreset.FullRect);
         boton.AddChild(etiqueta);
         boton.Resized += () => boton.CustomMinimumSize = new Vector2(0, etiqueta.GetContentHeight() + 8);
-        boton.MouseEntered += () => etiqueta.Modulate = new Color(1.25f, 1.15f, 1f);
+        boton.MouseEntered += () => etiqueta.Modulate = new Color(0.72f, 0.78f, 0.8f);
         boton.MouseExited += () => etiqueta.Modulate = Colors.White;
         boton.Pressed += () => Elegir(indice);
         opciones.AddChild(boton);
@@ -240,7 +245,7 @@ public partial class PanelDialogo : PanelContainer
         r.AddThemeFontSizeOverride("normal_font_size", tamano);
         r.AddThemeFontSizeOverride("italics_font_size", tamano);
         r.AddThemeFontSizeOverride("bold_font_size", tamano);
-        r.AddThemeColorOverride("default_color", Estilo.Papel);
+        r.AddThemeColorOverride("default_color", Estilo.Tinta);
         return r;
     }
 

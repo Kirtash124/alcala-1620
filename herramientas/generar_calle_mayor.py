@@ -13,6 +13,10 @@ from isometria import AX, AY
 
 RAIZ = Path(__file__).resolve().parent.parent
 datos = json.loads((RAIZ / "herramientas/datos/calle_mayor.json").read_text(encoding="utf-8"))
+ACUARELA = datos.get("acabado") == "acuarela"
+RECURSOS_ACUARELA = {"casa_1.png", "casa_2.png", "casa_3.png", "casa_4.png",
+                     "carro.png", "barriles.png", "calle_mayor_suelo.png",
+                     "alguacil_se.png", "cadaver.png"}
 
 
 def v2(pt):
@@ -39,6 +43,11 @@ ext = []
 
 
 def recurso(tipo, ruta):
+    if ACUARELA and tipo == "Texture2D" and Path(ruta).name in RECURSOS_ACUARELA:
+        alternativa = RAIZ / "arte/acuarela" / Path(ruta).name
+        if not alternativa.is_file():
+            raise FileNotFoundError(f"Falta {alternativa.name}: ejecuta los generadores de acuarela de Blender.")
+        ruta = "res://arte/acuarela/" + alternativa.name
     for i, (t, r) in enumerate(ext, 1):
         if r == ruta:
             return f'ExtResource("{i}")'
@@ -72,7 +81,7 @@ for p in datos["piezas"]:
     huellas = [[((x - y) * AX, (x + y) * AY) for x, y in h] for h in f["huella"]]
     recortes = f["recortes"]
     sombra = {}
-    if f.get("sombra"):
+    if f.get("sombra") and not ACUARELA:
         sombra = {"Sombra": recurso("Texture2D", f["sombra"]["imagen"]), "SombraAncla": v2(f["sombra"]["ancla"])}
     nodo(p["nodo"], "Node2D", "Entidades", script=recurso("Script", "res://codigo/Juego/Pieza.cs"),
          position=v2(p["posicion"]), Imagen=recurso("Texture2D", f["imagen"]), Ancla=v2(f["ancla"]),
@@ -91,7 +100,7 @@ nodo("Sombra", "Sprite2D", "Entidades/Alguacil", texture=recurso("Texture2D", "r
 nodo("Cuerpo", "Sprite2D", "Entidades/Alguacil", texture=textura_alg, centered="false")
 # Posición del cristal del farol en el dibujo del alguacil (está en espejo: queda a la izquierda).
 parpadeo = recurso("Script", "res://codigo/Juego/Parpadeo.cs")
-nodo("Farol", "PointLight2D", "Entidades/Alguacil", position="Vector2(-24.0, -66.0)", script=parpadeo,
+nodo("Farol", "PointLight2D", "Entidades/Alguacil", position="Vector2(-16.0, -42.0)" if ACUARELA else "Vector2(-24.0, -66.0)", script=parpadeo,
      color="Color(1, 0.72, 0.4, 1)", texture_scale="2.6", EnergiaBase="0.9", Temblor="0.22")
 
 # La luz de las velas ya va pintada en las piezas; estas solo añaden el temblor.

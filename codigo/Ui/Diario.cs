@@ -17,7 +17,8 @@ public partial class Diario : PanelContainer
         AnchorTop = 0.1f;
         AnchorBottom = 0.9f;
         OffsetLeft = OffsetRight = OffsetTop = OffsetBottom = 0;
-        AddThemeStyleboxOverride("panel", Estilo.Caja(new Color(0.12f, 0.10f, 0.08f, 0.97f), Estilo.Oro, 3));
+        AddThemeStyleboxOverride("panel", Estilo.Caja(Colors.Transparent));
+        Estilo.PonerPapel(this);
 
         var margen = new MarginContainer();
         foreach (string lado in new[] { "left", "right", "top", "bottom" })
@@ -28,6 +29,10 @@ public partial class Diario : PanelContainer
         columna.AddThemeConstantOverride("separation", 14);
         margen.AddChild(columna);
 
+        var epigrafe = new Label { Text = "ALCALÁ, 1620  /  INDICIOS Y TESTIMONIOS" };
+        epigrafe.AddThemeFontSizeOverride("font_size", 17);
+        epigrafe.AddThemeColorOverride("font_color", Estilo.PapelApagado);
+        columna.AddChild(epigrafe);
         var titulo = new Label { Text = "Diario de la pesquisa" };
         titulo.AddThemeFontOverride("font", Estilo.Fuente("600-normal"));
         titulo.AddThemeFontSizeOverride("font_size", 34);
@@ -74,7 +79,7 @@ public partial class Diario : PanelContainer
             r.AddThemeFontOverride("bold_font", Estilo.Fuente("700-normal"));
             r.AddThemeFontSizeOverride("normal_font_size", 25);
             r.AddThemeFontSizeOverride("bold_font_size", 25);
-            r.AddThemeColorOverride("default_color", Estilo.Papel);
+            r.AddThemeColorOverride("default_color", Estilo.Tinta);
             lista.AddChild(r);
         }
     }

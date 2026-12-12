@@ -3,6 +3,20 @@
 Registro de por qué el proyecto está hecho como está. Si una decisión cambia, se
 anota aquí con la fecha y el motivo, sin borrar la anterior.
 
+## Acabado de acuarela nocturna en Blender (12 de diciembre de 2026)
+
+Por indicación de Esteban, la dirección visual pasa a una acuarela áspera y
+atmosférica con Disco Elysium como referencia. Se conservan las mallas y la
+proyección isométrica del kit, y se trabaja la pintura sobre las superficies 3D,
+la iluminación y el compositor de Blender 5.2. Godot recibe PNG separados con las
+anclas y recortes existentes. El suelo tiene las sombras integradas; no se suman
+las antiguas sombras de piezas. Las texturas originales quedan disponibles.
+
+La interfaz utiliza papel y tinta. El alguacil y el cadáver dejan de ser dibujos
+geométricos provisionales y se renderizan desde modelos de Blender. El pesquisidor
+conserva sus dibujos. Véase [Acabado de acuarela](ARTE_ACUARELA.md) para fuentes,
+generación y procedencia de las texturas.
+
 ## Motor: Godot 4.7 (.NET)
 
 - Licencia MIT, sin cuotas ni regalías.

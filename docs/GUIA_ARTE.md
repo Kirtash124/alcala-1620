@@ -1,5 +1,10 @@
 # Guía de arte con ChatGPT
 
+**Dirección actual (diciembre de 2026):** acuarela nocturna trabajada en Blender.
+Consultar [el acabado actual y sus generadores](ARTE_ACUARELA.md). El bloque de
+óleo de esta guía documenta la dirección anterior; las reglas de cámara, escala
+y anclaje siguen vigentes.
+
 Cómo hacer el arte para que encaje en el juego sin retoques. La regla de oro: **todas
 las imágenes comparten cámara, escala y luz**. Si una sola se sale de eso, se nota en
 cuanto el pesquisidor camina por encima.

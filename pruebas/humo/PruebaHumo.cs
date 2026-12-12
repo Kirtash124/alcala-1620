@@ -183,7 +183,10 @@ public partial class PruebaHumo : Node
     {
         if (carpetaCapturas is null)
             return;
-        await Fotogramas(30);
+        // Esperar al fundido del texto también cuando se ejecuta sin VSync.
+        // Un número fijo de fotogramas puede transcurrir antes de terminar el tween.
+        await ToSignal(GetTree().CreateTimer(0.6), Timer.SignalName.Timeout);
+        await Fotogramas(2);
         Image img = GetViewport().GetTexture().GetImage();
         DirAccess.MakeDirRecursiveAbsolute(carpetaCapturas);
         img.SavePng($"{carpetaCapturas}/{nombre}.png");
